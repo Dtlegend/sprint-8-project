@@ -28,17 +28,23 @@
   border-radius: 10px;
   display: flex;
   flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  box-sizing: border-box;
 }
 .modal__container_image{
   background-color: transparent;
   padding: 0;
+  width: auto;
+  max-width: none;
 }
 
 .modal__caption{
-  margin-bottom: 0;
+  margin: 10px 0 0;
+  color: #fff;
   font-family: 'Inter', 'Arial', sans-serif;
-font-size: 12px;
-line-height: 15px;
+  font-size: 12px;
+  line-height: 15px;
 }
 .modal__error {
   font-size: 12px;
@@ -69,12 +75,15 @@ line-height: 15px;
 }
 
 .modal__image {
-  max-width: 80vw;
-  max-height: 80vh;
+  max-width: 75vw;
+  max-height: 75vh;
+  display: block;
 }
 .modal__input {
   padding-bottom: 13px;
-  gap: 29px;
+  font-size: 14px;
+  line-height: 17px;
+  color: #000;
   width: 100%;
   border: none;
   border-bottom-style: solid;
@@ -83,7 +92,7 @@ line-height: 15px;
   font-family: 'Inter', 'Arial', sans-serif;
 }
 .modal__input_type_error {
-  border: 2px solid red;
+  border-bottom: 1px solid #ff0000;
 }
 
 .modal__button {
@@ -92,6 +101,8 @@ line-height: 15px;
   font-size: 18px;
   color: #fff;
   background-color: #000;
+  border:none;
+  border-radius: 2px;
   font-family: 'Inter', 'Arial', sans-serif;
   height: 50px;
 }

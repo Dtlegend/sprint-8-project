@@ -21,11 +21,7 @@ export default class PopupwithForm extends Popup {
         this._popupForm.addEventListener("submit", (evt) => {
             evt.preventDefault();
             this._handleFormSubmit(this._getInputValues());
+            this._popupForm.reset();
         });
-    }
-
-    close() {
-        super.close();
-        this._popupForm.reset();
     }
 }

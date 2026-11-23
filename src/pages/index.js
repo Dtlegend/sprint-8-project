@@ -68,7 +68,7 @@ editProfilePopup.setEventListeners();
 const addCardPopup = new PopupWithForm("#add-card-modal", (formData) => {
   const newCardElement = createCard({
     name: formData.title || formData.name,
-    link: formData.description || fformData.description,
+    link: formData.description || formData.description,
   });
   cardSection.addItem(newCardElement);
   addCardPopup.close();
