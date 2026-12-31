@@ -7,7 +7,16 @@ import PopupWithImage from "../components/PopupWithImage.js";
 import PopupWithForm from "../components/PopupWithForm.js";
 import logoImage from "../images/logo.svg";
 import avatarImage from "../images/Avatar.png";
-import { initialCards, validationSettings } from "../utils/constants.js";
+import { validationSettings } from "../utils/constants.js";
+import Api from "../utils/Api.js";
+
+const api = new Api({
+  baseUrl: "https://around-api.en.tripleten-services.com",
+  headers: {
+    authorization: "c56e30dc-2883-4270-a59e-b2f7bae969c6",
+    "Content-Type": "application/json"
+  }
+});
 
 // Webpack asset setup
 const headerLogo = document.querySelector(".header__image");
@@ -27,6 +36,7 @@ const addCardForm = document.querySelector("#add-card-modal .modal__form");
 const userInfo = new UserInfo({
   nameSelector: ".profile__title",
   jobSelector: ".profile__description",
+  avatarSelector: ".profile__image",
 });
 
 // 2. Image preview popup
@@ -42,17 +52,32 @@ function createCard(item) {
 }
 
 // 4. Section instance for rendering cards
-const cardSection = new Section(
-  {
-    items: initialCards,
-    renderer: (item) => {
-      const cardElement = createCard(item);
-      cardSection.addItem(cardElement);
-    },
-  },
-  ".cards__list"
-);
-cardSection.renderItems();
+let cardSection;
+
+api
+  .getAppInfo()
+  .then(([cards, userData]) => {
+    userInfo.setUserInfo({
+      name: userData.name,
+      job: userData.about,
+      avatar: userData.avatar,
+    });
+
+    cardSection = new Section(
+      {
+        items: cards,
+        renderer: (item) => {
+          const cardElement = createCard(item);
+          cardSection.addItem(cardElement);
+        },
+      },
+      ".cards__list"
+    );
+    cardSection.renderItems();
+  })
+  .catch((err) => {
+    console.error(err);
+  });
 
 // 5. Edit Profile popup
 const editProfilePopup = new PopupWithForm("#profile-edit-modal", (formData) => {
